@@ -1,0 +1,33 @@
+<div>
+    <input type="text" [(ngModel)]="searchTerm" (input)="filterTasks()" placeholder="Buscar tareas">
+
+
+
+</div>
+
+
+
+
+<table *ngIf="filteredTasks.length > 0">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Título</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let task of filteredTasks">
+            <td>{{task.id}}</td>
+            <td>{{task.title}}</td>
+            <td>{{task.completed ? 'Completada' : 'Pendiente'}}</td>
+
+
+            <td>
+                <a routerLink="/tasks/edit"></a>
+                <button (click)="borrarTarea(task)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
